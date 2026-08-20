@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel administrativo | Áurea</title>
+<link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/styles.css"></head>
+<body class="admin-shell"><header class="admin-topbar"><div class="admin-topbar-inner"><a class="admin-brand" href="index.html"><img src="../assets/img/logo-aurea.png" alt="Áurea">Panel Áurea</a><nav class="admin-nav"><a href="index.html">Resumen</a><a href="orders.html">Pedidos</a><a href="products.html">Productos</a><a href="users.html">Usuarios</a><a href="../index.html">Ver tienda</a><a href="#" id="logout">Salir</a></nav></div></header>
+<main class="admin-main"><h1 class="admin-title">Resumen</h1><p class="admin-sub" id="hello"></p><div class="stats-grid" id="stats"></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Producto</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<script src="../assets/js/app-state.js"></script>
+<script>
+const admin=AureaApp.requireRole("admin","../login.html");
+if(admin){
+ document.getElementById("hello").textContent=`Sesión de administrador: ${admin.name}. Interfaz separada del cliente.`;
+ const orders=AureaApp.orders(), users=AureaApp.users();
+ const pending=orders.filter(o=>o.status==="Pendiente").length;
+ const sales=orders.filter(o=>o.status!=="Cancelado").reduce((a,o)=>a+Number(o.total),0);
+ document.getElementById("stats").innerHTML=`<div class="stat"><strong>${orders.length}</strong><span>Pedidos totales</span></div><div class="stat"><strong>${pending}</strong><span>Pedidos pendientes</span></div><div class="stat"><strong>${users.filter(u=>u.role==="customer").length}</strong><span>Clientes registrados</span></div><div class="stat"><strong>$${sales.toFixed(2)}</strong><span>Importe registrado</span></div>`;
+ orders.slice().reverse().slice(0,10).forEach(o=>{
+   document.getElementById("rows").insertAdjacentHTML("beforeend",`<tr><td>${o.id}</td><td>${o.customer_name}</td><td>${o.presentation}</td><td>$${Number(o.total).toFixed(2)}</td><td><span class="badge">${o.status}</span></td><td>${new Date(o.created_at).toLocaleString("es-MX")}</td></tr>`);
+ });
+}
+document.getElementById("logout").onclick=e=>{e.preventDefault();AureaApp.logout();location.href="../index.html";};
+</script></body></html>

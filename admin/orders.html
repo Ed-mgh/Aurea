@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos | Panel Áurea</title>
+<link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/styles.css"></head>
+<body class="admin-shell"><header class="admin-topbar"><div class="admin-topbar-inner"><a class="admin-brand" href="index.html"><img src="../assets/img/logo-aurea.png" alt="Áurea">Panel Áurea</a><nav class="admin-nav"><a href="index.html">Resumen</a><a href="orders.html">Pedidos</a><a href="products.html">Productos</a><a href="users.html">Usuarios</a><a href="../index.html">Tienda</a></nav></div></header>
+<main class="admin-main"><h1 class="admin-title">Pedidos</h1><p class="admin-sub">Actualiza el estado de cada pedido de la demostración.</p><div class="table-wrap"><table class="admin-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Producto</th><th>Cant.</th><th>Total</th><th>Entrega</th><th>Estado</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<script src="../assets/js/app-state.js"></script>
+<script>
+const admin=AureaApp.requireRole("admin","../login.html");
+if(admin){
+ const allowed=["Pendiente","Confirmado","En preparación","Listo","Entregado","Cancelado"];
+ function render(){
+  const rows=document.getElementById("rows"); rows.innerHTML="";
+  AureaApp.orders().slice().reverse().forEach(o=>{
+   const tr=document.createElement("tr");
+   tr.innerHTML=`<td>${o.id}<br><small>${new Date(o.created_at).toLocaleString("es-MX")}</small></td><td>${o.customer_name}<br><small>${o.customer_email}</small></td><td>${o.presentation}</td><td>${o.qty}</td><td>$${Number(o.total).toFixed(2)}</td><td>${o.address}</td><td><select data-id="${o.id}" class="status-select">${allowed.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></td>`;
+   rows.appendChild(tr);
+  });
+  document.querySelectorAll(".status-select").forEach(s=>s.onchange=()=>{AureaApp.updateOrderStatus(s.dataset.id,s.value);render();});
+ }
+ render();
+}
+</script></body></html>

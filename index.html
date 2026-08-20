@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Áurea — jabón facial y corporal de jengibre y miel. Limpieza natural, suavidad visible." />
+  <meta name="theme-color" content="#614621" />
+  <title>Áurea | Jabón de jengibre y miel</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="M12 3l1.3 3.7L17 8l-3.7 1.3L12 13l-1.3-3.7L7 8l3.7-1.3L12 3Z"/>
+      <path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C12 4 6 8 5 15c3-2 6-3 10-3"/><path d="M5 20c0-7 4-12 15-16"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.7 6 11a6 6 0 1 1-12 0c0-4.3 6-11 6-11Z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="m4 7 8 4 8-4v10l-8 4-8-4V7Z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13 11 22 2 13V4h9l9 9Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.6 2.8 7.6 7 9 4.2-1.4 7-4.4 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h4V4h-4c-3.1 0-5 1.9-5 5v2H6v4h3v6h4l1-4h-5V9c0-.7.3-1 1-1Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="inicio">
+    <nav class="navbar container">
+      <a href="#inicio" class="brand">
+        <img src="assets/img/logo-aurea.png" alt="Logotipo Áurea" />
+        <span>ÁUREA</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+      <div class="nav-links" id="navMenu">
+        <a href="#producto">Producto</a>
+        <a href="#identidad">Identidad</a>
+        <a href="#presentaciones">Presentaciones</a>
+        <a href="#precio">Precio</a>
+        <span id="sessionNav"></span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section">
+      <div class="hero-orb orb-one"></div>
+      <div class="hero-orb orb-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><svg class="icon"><use href="#i-sparkles"></use></svg>Cuidado personal con identidad natural</span>
+          <h1>Limpieza natural,<span>suavidad visible.</span></h1>
+          <p class="hero-description">Áurea es una propuesta de jabón facial y corporal de jengibre y miel, diseñada para complementar la limpieza cotidiana con una presentación cálida, elegante y accesible.</p>
+          <div class="hero-actions" id="heroActions"></div>
+          <div class="hero-meta">
+            <div><strong>100 g</strong><span>Presentación individual</span></div>
+            <div><strong id="heroPrice">$45 MXN</strong><span>Precio normal</span></div>
+            <div><strong>Ocosingo</strong><span>Chiapas, México</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal" data-delay="120">
+          <div class="visual-glow"></div>
+          <div class="product-scene" id="productScene">
+            <div class="package-card">
+              <div class="package-shine"></div>
+              <img src="assets/img/logo-aurea.png" alt="" class="package-logo" />
+              <p class="package-brand">ÁUREA</p>
+              <p class="package-name">Jabón de jengibre y miel</p>
+              <p class="package-use">Facial & corporal · 100 g</p>
+              <span class="package-line"></span>
+              <small>Limpieza natural, suavidad visible.</small>
+            </div>
+            <div class="soap-bar"><span class="soap-mark">A</span></div>
+            <div class="floating-pill pill-one"><svg class="icon"><use href="#i-drop"></use></svg>Miel</div>
+            <div class="floating-pill pill-two"><svg class="icon"><use href="#i-leaf"></use></svg>Jengibre</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div><svg class="icon"><use href="#i-box"></use></svg><span>Barra compacta de 100 g</span></div>
+        <div><svg class="icon"><use href="#i-sparkles"></use></svg><span>Identidad cálida y elegante</span></div>
+        <div><svg class="icon"><use href="#i-bag"></use></svg><span>Empaque práctico</span></div>
+        <div><svg class="icon"><use href="#i-location"></use></svg><span>Propuesta creada en Ocosingo</span></div>
+      </div>
+    </section>
+
+    <section class="section product-section" id="producto">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">El producto</span>
+          <h2>Una barra pensada para tu rutina diaria</h2>
+          <p>Una propuesta cosmética de uso externo con una presentación sencilla, fácil de transportar y coherente con la identidad natural de Áurea.</p>
+        </div>
+        <div class="product-grid">
+          <article class="feature-card reveal"><span class="icon-box"><svg class="icon"><use href="#i-drop"></use></svg></span><h3>Uso facial y corporal</h3><p>Diseñado como jabón cosmético para complementar la limpieza cotidiana del rostro y cuerpo.</p></article>
+          <article class="feature-card reveal" data-delay="80"><span class="icon-box"><svg class="icon"><use href="#i-sparkles"></use></svg></span><h3>Aroma agradable</h3><p>Una propuesta aromática dulce, acompañada de notas suaves inspiradas en el jengibre.</p></article>
+          <article class="feature-card reveal" data-delay="160"><span class="icon-box"><svg class="icon"><use href="#i-box"></use></svg></span><h3>Presentación práctica</h3><p>Barra rectangular con bordes redondeados y un peso aproximado de 100 gramos.</p></article>
+          <article class="feature-card reveal" data-delay="240"><span class="icon-box"><svg class="icon"><use href="#i-tag"></use></svg></span><h3>Precio accesible</h3><p>Una propuesta de precio pensada para estudiantes, jóvenes y trabajadores.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="identidad">
+      <div class="container experience-grid">
+        <div class="experience-panel reveal">
+          <span class="eyebrow light">Identidad Áurea</span>
+          <h2>Natural en esencia. Cuidada en cada detalle.</h2>
+          <p>La marca combina el dorado de la miel, el café inspirado en el jengibre y un verde oliva suave para construir una imagen cálida, responsable y fácil de reconocer.</p>
+          <div class="palette">
+            <div class="swatch gold"><span></span><div><b>Dorado miel</b><small>#D8A741</small></div></div>
+            <div class="swatch ginger"><span></span><div><b>Café jengibre</b><small>#614621</small></div></div>
+            <div class="swatch olive"><span></span><div><b>Verde oliva</b><small>#908652</small></div></div>
+          </div>
+        </div>
+        <div class="ingredients-card reveal" data-delay="120">
+          <div><span class="eyebrow">Ingredientes propuestos</span><h3>Una fórmula conceptual sencilla</h3></div>
+          <ul class="check-list">
+            <li><span><svg class="icon"><use href="#i-check"></use></svg></span>Base cosmética para jabón</li>
+            <li><span><svg class="icon"><use href="#i-check"></use></svg></span>Miel de uso cosmético</li>
+            <li><span><svg class="icon"><use href="#i-check"></use></svg></span>Jengibre apto para formulación cosmética</li>
+            <li><span><svg class="icon"><use href="#i-check"></use></svg></span>Aroma y color cosmético, si fueran necesarios</li>
+          </ul>
+          <p class="responsibility-note"><svg class="icon"><use href="#i-shield"></use></svg>Prototipo académico. Antes de una comercialización formal, la fórmula, seguridad, estabilidad, higiene y etiquetado deben validarse.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section presentations-section" id="presentaciones">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Presentaciones</span>
+          <h2>Dos formas de presentar Áurea</h2>
+          <p>Opciones de empaque planteadas para conservar una imagen clara, atractiva y fácil de transportar.</p>
+        </div>
+        <div class="presentation-grid">
+          <article class="presentation-card reveal">
+            <div class="presentation-art single"><div class="mini-soap"><span>A</span></div><div class="clear-bag"></div></div>
+            <div class="presentation-copy"><span class="mini-label">Individual</span><h3>Barra de 100 g</h3><p>Bolsita transparente sellada con etiqueta frontal y posterior.</p><div class="stock-line"><span>Existencia demo</span><strong id="singleStock">40</strong></div></div>
+          </article>
+          <article class="presentation-card featured reveal" data-delay="100">
+            <span class="recommended">Presentación especial</span>
+            <div class="presentation-art double"><div class="cloth-bag"><img src="assets/img/logo-aurea.png" alt=""><span>ÁUREA</span></div><div class="mini-soap back"><span>A</span></div></div>
+            <div class="presentation-copy"><span class="mini-label">Doble</span><h3>2 barras de 100 g</h3><p>Bolsita de tela con etiqueta exterior para una presentación más cuidada.</p><div class="stock-line"><span>Existencia demo</span><strong id="doubleStock">20</strong></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="precio">
+      <div class="container pricing-grid">
+        <div class="pricing-copy reveal">
+          <span class="eyebrow">Precio</span>
+          <h2>Una propuesta accesible y lista para presentar.</h2>
+          <p>El precio se planteó considerando ingredientes, empaque, etiqueta y elaboración del prototipo.</p>
+        </div>
+        <div class="price-card reveal" data-delay="120">
+          <span class="price-kicker">Precio normal</span>
+          <div class="price"><sup>$</sup><span id="singlePrice">45</span><small>MXN</small></div>
+          <p>Barra individual · aproximadamente 100 g</p>
+          <div class="price-divider"></div>
+          <div class="promo-row"><span>Precio de lanzamiento</span><strong id="launchPrice">$40</strong></div>
+          <div class="promo-row"><span>Dos jabones</span><strong id="doublePrice">$80</strong></div>
+          <div id="priceAction"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values-section">
+      <div class="container">
+        <div class="section-heading center reveal"><span class="eyebrow">Lo que representa Áurea</span><h2>Una marca sencilla, cálida y responsable</h2></div>
+        <div class="values-grid">
+          <div class="value reveal"><span>01</span><h3>Limpieza</h3></div>
+          <div class="value reveal" data-delay="60"><span>02</span><h3>Responsabilidad</h3></div>
+          <div class="value reveal" data-delay="120"><span>03</span><h3>Honestidad</h3></div>
+          <div class="value reveal" data-delay="180"><span>04</span><h3>Accesibilidad</h3></div>
+          <div class="value reveal" data-delay="240"><span>05</span><h3>Buena presentación</h3></div>
+          <div class="value reveal" data-delay="300"><span>06</span><h3>Respeto al consumidor</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section account-cta-section">
+      <div class="container account-cta reveal">
+        <div><span class="eyebrow light">Versión web</span><h2 id="ctaTitle">Crea una cuenta para realizar pedidos.</h2><p id="ctaText">Esta demostración funciona directamente desde GitHub Pages.</p></div>
+        <div class="account-cta-actions" id="ctaActions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a href="#inicio" class="brand footer-brand"><img src="assets/img/logo-aurea.png" alt="Logotipo Áurea"><span>ÁUREA</span></a>
+      <p>Jabón facial y corporal de jengibre y miel · Ocosingo, Chiapas, México.</p>
+      <p class="copyright">© <span id="year"></span> Áurea · Prototipo académico.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app-state.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const user = AureaApp.currentUser();
+    const products = AureaApp.products();
+    const single = products.find(p => p.id === "soap_single") || {};
+    const double = products.find(p => p.id === "soap_double") || {};
+
+    document.getElementById("heroPrice").textContent = `$${Number(single.price || 45).toFixed(0)} MXN`;
+    document.getElementById("singlePrice").textContent = Number(single.price || 45).toFixed(0);
+    document.getElementById("launchPrice").textContent = `$${Number(single.launch_price || 40).toFixed(0)}`;
+    document.getElementById("doublePrice").textContent = `$${Number(double.price || 80).toFixed(0)}`;
+    document.getElementById("singleStock").textContent = Number(single.stock || 0);
+    document.getElementById("doubleStock").textContent = Number(double.stock || 0);
+
+    const nav = document.getElementById("sessionNav");
+    const heroActions = document.getElementById("heroActions");
+    const priceAction = document.getElementById("priceAction");
+    const ctaTitle = document.getElementById("ctaTitle");
+    const ctaText = document.getElementById("ctaText");
+    const ctaActions = document.getElementById("ctaActions");
+
+    if (!user) {
+      nav.innerHTML = '<a href="login.html">Iniciar sesión</a> <a href="registro.html" class="nav-cta">Crear cuenta</a>';
+      heroActions.innerHTML = '<a class="btn btn-primary" href="registro.html">Crear cuenta para comprar</a><a class="btn btn-ghost" href="login.html">Ya tengo cuenta</a>';
+      priceAction.innerHTML = '<a class="btn btn-primary full" href="registro.html">Crear cuenta para comprar</a>';
+      ctaActions.innerHTML = '<a class="btn btn-light" href="registro.html">Crear cuenta</a><a class="btn btn-outline-light" href="login.html">Iniciar sesión</a>';
+    } else if (user.role === "admin") {
+      nav.innerHTML = '<a href="admin/index.html">Panel administrativo</a> <a href="#" class="nav-cta" id="logoutLink">Salir</a>';
+      heroActions.innerHTML = '<a class="btn btn-primary" href="admin/index.html">Panel administrativo</a><a class="btn btn-ghost" href="#producto">Ver sitio público</a>';
+      priceAction.innerHTML = '<a class="btn btn-primary full" href="admin/products.html">Gestionar productos</a>';
+      ctaTitle.textContent = "Administra Áurea desde un panel separado.";
+      ctaText.textContent = "Productos, pedidos y usuarios se administran en la demostración de este navegador.";
+      ctaActions.innerHTML = '<a class="btn btn-light" href="admin/index.html">Abrir panel</a>';
+    } else {
+      nav.innerHTML = '<a href="pedido.html">Hacer pedido</a> <a href="cuenta.html">Mis pedidos</a> <a href="#" class="nav-cta" id="logoutLink">Salir</a>';
+      heroActions.innerHTML = '<a class="btn btn-primary" href="pedido.html">Hacer un pedido</a><a class="btn btn-ghost" href="cuenta.html">Mis pedidos</a>';
+      priceAction.innerHTML = '<a class="btn btn-primary full" href="pedido.html">Hacer pedido</a>';
+      ctaTitle.textContent = "Tu cuenta está lista para hacer pedidos.";
+      ctaText.textContent = "Selecciona una presentación y registra tu pedido dentro de la demostración web.";
+      ctaActions.innerHTML = '<a class="btn btn-light" href="pedido.html">Hacer pedido</a><a class="btn btn-outline-light" href="cuenta.html">Mis pedidos</a>';
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#logoutLink")) {
+        e.preventDefault();
+        AureaApp.logout();
+        location.href = "index.html";
+      }
+    });
+  </script>
+</body>
+</html>

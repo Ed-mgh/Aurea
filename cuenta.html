@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cuenta | Áurea</title>
+<link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/styles.css"></head>
+<body><header class="site-header scrolled"><nav class="navbar container">
+<a class="brand" href="index.html"><img src="assets/img/logo-aurea.png" alt="Áurea"><span>ÁUREA</span></a>
+<div class="nav-links" style="position:static;max-height:none;opacity:1;pointer-events:auto;"><a href="pedido.html">Nuevo pedido</a><a href="#" class="nav-cta" id="logout">Salir</a></div>
+</nav></header>
+<main class="app-shell"><div class="container"><div class="account-grid">
+<section class="app-card"><span class="eyebrow">Mi cuenta</span><h1 class="auth-title" id="name" style="margin-top:12px"></h1><p class="auth-sub" id="email"></p><div class="top-actions" style="margin-top:25px"><a class="btn btn-primary" href="pedido.html">Hacer pedido</a></div></section>
+<section class="app-card"><h2 style="font:600 2rem Georgia,serif;color:var(--ginger)">Mis pedidos</h2><div id="msg"></div><div class="order-list" id="orders" style="margin-top:20px"></div></section>
+</div></div></main>
+<script src="assets/js/app-state.js"></script>
+<script>
+const user = AureaApp.requireRole("customer", "login.html");
+if (user) {
+ document.getElementById("name").textContent = user.name;
+ document.getElementById("email").textContent = user.email;
+ if (new URLSearchParams(location.search).get("ok")) document.getElementById("msg").innerHTML='<div class="flash success" style="margin-top:16px">Pedido registrado correctamente.</div>';
+ const list = AureaApp.orders().filter(o=>o.user_id===user.id).sort((a,b)=>b.created_at.localeCompare(a.created_at));
+ const box = document.getElementById("orders");
+ if (!list.length) box.innerHTML='<p class="auth-sub">Todavía no tienes pedidos.</p>';
+ list.forEach(o => {
+   const el=document.createElement("article"); el.className="order-item";
+   el.innerHTML=`<div class="order-item-head"><div><div class="order-id">${o.id}</div><div class="order-meta">${o.presentation} · Cantidad: ${o.qty}</div></div><span class="badge">${o.status}</span></div><div class="order-meta">Entrega: ${o.address}</div><div class="order-meta">Fecha: ${new Date(o.created_at).toLocaleString("es-MX")}</div><div class="order-total">$${Number(o.total).toFixed(2)} MXN</div>`;
+   box.appendChild(el);
+ });
+}
+document.getElementById("logout").onclick=e=>{e.preventDefault();AureaApp.logout();location.href="index.html";};
+</script></body></html>

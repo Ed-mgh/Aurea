@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacer pedido | Áurea</title>
+<link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/styles.css"></head>
+<body>
+<header class="site-header scrolled"><nav class="navbar container">
+<a class="brand" href="index.html"><img src="assets/img/logo-aurea.png" alt="Áurea"><span>ÁUREA</span></a>
+<div class="nav-links" style="position:static;max-height:none;opacity:1;pointer-events:auto;"><a href="cuenta.html">Mis pedidos</a><a href="#" class="nav-cta" id="logout">Salir</a></div>
+</nav></header>
+<main class="app-shell"><div class="container">
+<div class="top-actions"><a class="btn btn-ghost" href="index.html">Inicio</a><a class="btn btn-ghost" href="cuenta.html">Mis pedidos</a></div>
+<h1 class="auth-title">Hacer un pedido</h1>
+<p class="auth-sub">El pedido se guarda en esta demostración web del navegador.</p>
+<div id="msg"></div><div id="products" class="store-grid" style="margin-top:26px"></div>
+</div></main>
+<script src="assets/js/app-state.js"></script>
+<script>
+const user = AureaApp.requireRole("customer", "login.html");
+if (user) {
+  const container = document.getElementById("products");
+  AureaApp.products().filter(p => p.active && p.stock > 0).forEach(p => {
+    const article = document.createElement("article");
+    article.className = "store-product";
+    article.innerHTML = `
+      <div class="store-product-art"><img src="assets/img/logo-aurea.png" alt="Áurea"></div>
+      <div class="store-product-body">
+        <h3>${p.presentation}</h3><p>${p.name}</p>
+        <div class="store-price">$${Number(p.price).toFixed(2)} MXN</div>
+        <p>Existencia demo: ${p.stock}</p>
+        <form class="form-grid order-form" data-id="${p.id}" data-price="${p.price}">
+          <label>Cantidad<input class="qty-input" type="number" name="qty" value="1" min="1" max="${Math.min(20,p.stock)}" required></label>
+          <label>Lugar de entrega / referencia<input name="address" required placeholder="Ej. Universidad Tecnológica de la Selva"></label>
+          <label>Notas opcionales<textarea name="notes" rows="3"></textarea></label>
+          <div class="order-total">Total: $<span class="live-total">${Number(p.price).toFixed(2)}</span> MXN</div>
+          <button class="btn btn-primary full">Confirmar pedido</button>
+        </form>
+      </div>`;
+    container.appendChild(article);
+  });
+
+  document.querySelectorAll(".order-form").forEach(form => {
+    const qty = form.querySelector(".qty-input");
+    const total = form.querySelector(".live-total");
+    const price = Number(form.dataset.price);
+    qty.addEventListener("input", () => total.textContent = (price * Math.max(1,Number(qty.value||1))).toFixed(2));
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        AureaApp.createOrder({ productId: form.dataset.id, qty: data.qty, address: data.address, notes: data.notes || "" });
+        location.href = "cuenta.html?ok=1";
+      } catch(err) {
+        document.getElementById("msg").innerHTML = `<div class="flash error" style="margin-top:18px">${err.message}</div>`;
+      }
+    });
+  });
+}
+document.getElementById("logout").onclick = e => {e.preventDefault(); AureaApp.logout(); location.href="index.html";};
+</script></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurar administrador | Áurea</title>
+<link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/styles.css"></head>
+<body><main class="app-shell"><div class="auth-wrap app-card">
+<a class="brand" href="../index.html"><img src="../assets/img/logo-aurea.png" alt="Áurea"><span>ÁUREA</span></a>
+<h1 class="auth-title" style="margin-top:22px">Configurar administrador</h1>
+<p class="auth-sub">Configuración local para la demostración de GitHub Pages.</p>
+<div class="flash error" style="margin-top:18px">Importante: en GitHub Pages estos datos solo existen en este navegador. No es un backend real ni un sistema seguro para producción.</div>
+<div id="msg"></div>
+<form id="setupForm" class="form-grid">
+<label>Nombre<input name="name" required></label>
+<label>Correo<input name="email" type="email" required></label>
+<label>Contraseña<input name="password" type="password" minlength="8" required></label>
+<button class="btn btn-primary full">Crear administrador demo</button>
+</form></div></main>
+<script src="../assets/js/app-state.js"></script>
+<script>
+if (localStorage.getItem(AureaApp.KEYS.adminSetup)) {
+ document.getElementById("msg").innerHTML='<div class="flash success" style="margin-top:18px">El administrador demo ya fue configurado en este navegador. Puedes iniciar sesión.</div>';
+}
+document.getElementById("setupForm").addEventListener("submit", async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.target));
+ try {
+   await AureaApp.createAdmin(data);
+   location.href="index.html";
+ } catch(err) {
+   document.getElementById("msg").innerHTML=`<div class="flash error" style="margin-top:18px">${err.message}</div>`;
+ }
+});
+</script></body></html>

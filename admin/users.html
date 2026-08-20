@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usuarios | Panel Áurea</title>
+<link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/styles.css"></head>
+<body class="admin-shell"><header class="admin-topbar"><div class="admin-topbar-inner"><a class="admin-brand" href="index.html"><img src="../assets/img/logo-aurea.png" alt="Áurea">Panel Áurea</a><nav class="admin-nav"><a href="index.html">Resumen</a><a href="orders.html">Pedidos</a><a href="products.html">Productos</a><a href="users.html">Usuarios</a><a href="../index.html">Tienda</a></nav></div></header>
+<main class="admin-main"><h1 class="admin-title">Usuarios</h1><p class="admin-sub">Clientes registrados en esta demostración del navegador.</p><div class="table-wrap"><table class="admin-table"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Registro</th><th>Acción</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<script src="../assets/js/app-state.js"></script>
+<script>
+const admin=AureaApp.requireRole("admin","../login.html");
+if(admin){
+ function render(){
+  const rows=document.getElementById("rows");rows.innerHTML="";
+  AureaApp.users().slice().reverse().forEach(u=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${u.name}</td><td>${u.email}</td><td>${u.role}</td><td><span class="badge">${u.active!==false?"Activo":"Bloqueado"}</span></td><td>${new Date(u.created_at).toLocaleDateString("es-MX")}</td><td>${u.role!=="admin"?`<button class="mini-btn ${u.active!==false?"danger-btn":""}" data-id="${u.id}">${u.active!==false?"Bloquear":"Activar"}</button>`:""}</td>`;
+    rows.appendChild(tr);
+  });
+  document.querySelectorAll(".mini-btn[data-id]").forEach(b=>b.onclick=()=>{AureaApp.toggleUser(b.dataset.id);render();});
+ }
+ render();
+}
+</script></body></html>
